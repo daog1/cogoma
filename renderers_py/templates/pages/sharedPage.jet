@@ -1,0 +1,2 @@
+{{range module, imports := .imports}}from {{module}} import {{range i, imp := imports}}{{if i}}, {{end}}{{imp}}{{end}}
+{{end}}

@@ -1,0 +1,12 @@
+# Debug binaries
+**/__debug_bin*
+**/__debug_bin[0-9]*
+node_modules
+generated
+jup_gen
+.idea
+
+# Binaries for programmatic API
+/cmd/codama-*
+renderers_py/genpy
+renderers_py/renderers_py

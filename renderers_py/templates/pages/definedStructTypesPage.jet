@@ -1,0 +1,50 @@
+{{range module, imports := .imports}}from {{module}} import {{range i, imp := imports}}{{if i}}, {{end}}{{imp}}{{end}}
+{{end}}
+
+class {{.typeName | pascalCase}}JSON(typing.TypedDict):
+{{- range .fieldsJSON_assignment.renders}}
+    {{.}}
+{{- end}}
+
+@dataclass
+class {{.typeName | pascalCase}}:
+{{- if (len (.fieldsLayout.renders)) }}
+    layout: typing.ClassVar = borsh.CStruct(
+{{- range .fieldsLayout.renders}}
+    {{.}},
+{{- end}}
+    )
+{{- end}}
+    #fields
+{{- range .fields_interface_params.renders}}
+{{.}}
+{{- end}}
+
+    @classmethod
+    def from_decoded(cls, obj: Container) -> "{{.typeName | pascalCase}}":
+        return cls(
+{{- range .fieldsFromDecode.renders}}
+        {{.}},
+{{- end}}
+        )
+
+    def to_encodable(self) -> dict[str, typing.Any]:
+        return {
+{{- range .fieldsToEncodable.renders}}
+        {{.}},
+{{- end}}
+        }
+
+    def to_json(self) -> {{.typeName | pascalCase}}JSON:
+        return {
+{{- range .fieldsToJSON.renders}}
+        {{.}},
+{{- end}}
+        }
+
+    @classmethod
+    def from_json(cls, obj: {{.typeName | pascalCase}}JSON) -> "{{.typeName | pascalCase}}":
+        return cls(
+{{- range .fieldsFromJSON.renders}}
+        {{.}},
+{{- end}})

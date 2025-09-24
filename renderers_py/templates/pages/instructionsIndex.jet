@@ -1,0 +1,3 @@
+{{- range .instructionsToExport}}
+from . import {{ .name | camelCase }}
+{{- end}}

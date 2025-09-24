@@ -1,0 +1,3 @@
+{{- range .programsToExport}}
+from . import {{ .Name | camelCase }}
+{{- end}}

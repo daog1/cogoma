@@ -1,0 +1,8 @@
+{{- range .definedTypesToExport}}
+from . import {{ .name | camelCase }}
+{{- if .type.kind == "enumTypeNode"}}
+from .{{ .name | camelCase }} import {{ .name | pascalCase }}JSON,{{ .name | pascalCase }}Kind
+{{- else if .type.kind == "structTypeNode"}}
+from .{{ .name | camelCase }} import {{ .name | pascalCase }}JSON,{{ .name | pascalCase }}
+{{- end}}
+{{- end}}

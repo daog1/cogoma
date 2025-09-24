@@ -1,0 +1,12 @@
+{# Write a docblock from an array of strings. #}
+{{macro docblock(docs)}}
+{{- if len(docs) == 1 -}}
+/** {{ docs[0] }} */
+{{- else if len(docs) > 1 -}}
+/**
+{{- range doc := docs}}
+ * {{ doc }}
+{{- end}}
+ */
+{{- end}}
+{{end}}
